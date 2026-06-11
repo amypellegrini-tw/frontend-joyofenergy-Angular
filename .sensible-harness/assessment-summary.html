@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assessment Summary — frontend-joyofenergy-Angular</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #1a1d27;
+    --surface2: #22263a;
+    --border: #2e3250;
+    --text: #e2e8f0;
+    --muted: #8892a4;
+    --accent: #6c8aff;
+    --green: #4ade80;
+    --yellow: #facc15;
+    --orange: #fb923c;
+    --red: #f87171;
+    --grade-a: #4ade80;
+    --grade-b: #86efac;
+    --grade-c: #facc15;
+    --grade-d: #fb923c;
+    --grade-f: #f87171;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; padding: 2rem; min-height: 100vh; }
+  h1 { font-size: 1.4rem; color: var(--accent); margin-bottom: 0.25rem; }
+  h2 { font-size: 1rem; color: var(--muted); font-weight: 500; margin: 1.5rem 0 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; }
+  h3 { font-size: 0.9rem; color: var(--muted); font-weight: 500; margin-bottom: 0.5rem; }
+  .mono { font-family: 'SF Mono', 'Fira Code', monospace; }
+
+  /* Hero */
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+  }
+  .hero-score {
+    text-align: center;
+    min-width: 120px;
+  }
+  .hero-score .numeral {
+    font-size: 5rem;
+    font-weight: 700;
+    line-height: 1;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    color: var(--grade-f);
+  }
+  .hero-score .grade {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--grade-f);
+    font-family: 'SF Mono', 'Fira Code', monospace;
+  }
+  .hero-score .label { font-size: 0.75rem; color: var(--muted); margin-top: 0.25rem; }
+  .hero-meta { flex: 1; }
+  .hero-meta .repo { font-size: 1.5rem; font-weight: 600; margin-bottom: 0.25rem; }
+  .hero-meta .date { color: var(--muted); font-size: 0.875rem; }
+
+  /* Gap pills */
+  .gap-pills { display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap; }
+  .pill {
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+  }
+  .pill-p0 { background: rgba(248,113,113,0.2); color: var(--red); border: 1px solid rgba(248,113,113,0.4); }
+  .pill-p1 { background: rgba(251,146,60,0.2); color: var(--orange); border: 1px solid rgba(251,146,60,0.4); }
+  .pill-p2 { background: rgba(250,204,21,0.2); color: var(--yellow); border: 1px solid rgba(250,204,21,0.4); }
+  .pill-p3 { background: rgba(148,163,184,0.2); color: var(--muted); border: 1px solid rgba(148,163,184,0.3); }
+
+  /* Dimension bars */
+  .dimensions { display: flex; flex-direction: column; gap: 0.6rem; }
+  .dim-row {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+  }
+  .dim-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.4rem; }
+  .dim-name { flex: 1; font-size: 0.875rem; font-weight: 500; }
+  .dim-score { font-family: 'SF Mono', 'Fira Code', monospace; font-size: 0.875rem; min-width: 3rem; text-align: right; }
+  .dim-grade { font-family: 'SF Mono', 'Fira Code', monospace; font-weight: 700; font-size: 0.8rem; min-width: 1.5rem; text-align: center; }
+  .dim-weight { color: var(--muted); font-size: 0.75rem; min-width: 3rem; text-align: right; }
+  .bar-track { height: 6px; background: var(--surface2); border-radius: 3px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 3px; transition: width 0.3s; }
+  .gaps-row { display: flex; gap: 0.5rem; margin-top: 0.4rem; flex-wrap: wrap; }
+  .gap-tag { font-size: 0.7rem; padding: 0.1rem 0.5rem; border-radius: 4px; font-family: 'SF Mono', 'Fira Code', monospace; }
+
+  /* History table */
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  th { color: var(--muted); font-weight: 500; padding: 0.5rem 0.75rem; text-align: left; border-bottom: 1px solid var(--border); }
+  td { padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--border); font-family: 'SF Mono', 'Fira Code', monospace; }
+  tr:last-child td { border-bottom: none; }
+  .table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+
+  /* Sparkline */
+  .chart-section { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; }
+  .sparkline-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.6rem; }
+  .sparkline-label { font-size: 0.8rem; min-width: 200px; color: var(--text); }
+  .sparkline-svg { flex: 1; height: 24px; }
+
+  /* Report links */
+  .links { display: flex; flex-direction: column; gap: 0.4rem; }
+  .link-item a { color: var(--accent); text-decoration: none; font-size: 0.875rem; }
+  .link-item a:hover { text-decoration: underline; }
+  .link-item .link-meta { color: var(--muted); font-size: 0.75rem; margin-left: 0.5rem; }
+
+  /* Footer */
+  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.75rem; }
+
+  /* Grid layout */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem; }
+  @media (max-width: 768px) { .two-col { grid-template-columns: 1fr; } .hero { flex-direction: column; } }
+
+  .section { margin-top: 1.5rem; }
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-score">
+    <div class="numeral mono">35</div>
+    <div class="grade mono">F</div>
+    <div class="label">Overall</div>
+  </div>
+  <div class="hero-meta">
+    <div class="repo">frontend-joyofenergy-Angular</div>
+    <div class="date">Assessed 2026-06-11</div>
+    <div class="gap-pills">
+      <span class="pill pill-p0">P0: 4</span>
+      <span class="pill pill-p1">P1: 18</span>
+      <span class="pill pill-p2">P2: 9</span>
+      <span class="pill pill-p3">P3: 4</span>
+    </div>
+  </div>
+</div>
+
+<!-- Dimension Bars -->
+<h2>Dimension Scores</h2>
+<div class="dimensions">
+
+  <div class="dim-row">
+    <div class="dim-header">
+      <span class="dim-name">Documentation</span>
+      <span class="dim-score mono">40/100</span>
+      <span class="dim-grade" style="color:var(--grade-d)">D</span>
+      <span class="dim-weight">20%</span>
+    </div>
+    <div class="bar-track"><div class="bar-fill" style="width:40%;background:var(--grade-d)"></div></div>
+    <div class="gaps-row">
+      <span class="gap-tag pill-p1">P1: 4</span>
+      <span class="gap-tag pill-p2">P2: 2</span>
+      <span class="gap-tag pill-p3">P3: 2</span>
+    </div>
+  </div>
+
+  <div class="dim-row">
+    <div class="dim-header">
+      <span class="dim-name">Test Quality</span>
+      <span class="dim-score mono">45/100</span>
+      <span class="dim-grade" style="color:var(--grade-d)">D</span>
+      <span class="dim-weight">15%</span>
+    </div>
+    <div class="bar-track"><div class="bar-fill" style="width:45%;background:var(--grade-d)"></div></div>
+    <div class="gaps-row">
+      <span class="gap-tag pill-p0">P0: 1</span>
+      <span class="gap-tag pill-p1">P1: 2</span>
+      <span class="gap-tag pill-p2">P2: 3</span>
+    </div>
+  </div>
+
+  <div class="dim-row">
+    <div class="dim-header">
+      <span class="dim-name">Code Quality Infrastructure</span>
+      <span class="dim-score mono">10/100</span>
+      <span class="dim-grade" style="color:var(--grade-f)">F</span>
+      <span class="dim-weight">15%</span>
+    </div>
+    <div class="bar-track"><div class="bar-fill" style="width:10%;background:var(--grade-f)"></div></div>
+    <div class="gaps-row">
+      <span class="gap-tag pill-p0">P0: 1</span>
+      <span class="gap-tag pill-p1">P1: 2</span>
+      <span class="gap-tag pill-p2">P2: 2</span>
+      <span class="gap-tag pill-p3">P3: 1</span>
+    </div>
+  </div>
+
+  <div class="dim-row">
+    <div class="dim-header">
+      <span class="dim-name">Architecture</span>
+      <span class="dim-score mono">55/100</span>
+      <span class="dim-grade" style="color:var(--grade-f)">F</span>
+      <span class="dim-weight">15%</span>
+    </div>
+    <div class="bar-track"><div class="bar-fill" style="width:55%;background:var(--grade-f)"></div></div>
+    <div class="gaps-row">
+      <span class="gap-tag pill-p1">P1: 2</span>
+      <span class="gap-tag pill-p2">P2: 1</span>
+      <span class="gap-tag pill-p3">P3: 1</span>
+    </div>
+  </div>
+
+  <div class="dim-row">
+    <div class="dim-header">
+      <span class="dim-name">CI/CD &amp; Delivery Conventions</span>
+      <span class="dim-score mono">10/100</span>
+      <span class="dim-grade" style="color:var(--grade-f)">F</span>
+      <span class="dim-weight">10%</span>
+    </div>
+    <div class="bar-track"><div class="bar-fill" style="width:10%;background:var(--grade-f)"></div></div>
+    <div class="gaps-row">
+      <span class="gap-tag pill-p0">P0: 1</span>
+      <span class="gap-tag pill-p1">P1: 2</span>
+      <span class="gap-tag pill-p2">P2: 2</span>
+      <span class="gap-tag pill-p3">P3: 1</span>
+    </div>
+  </div>
+
+  <div class="dim-row">
+    <div class="dim-header">
+      <span class="dim-name">Security Baseline</span>
+      <span class="dim-score mono">30/100</span>
+      <span class="dim-grade" style="color:var(--grade-f)">F</span>
+      <span class="dim-weight">10%</span>
+    </div>
+    <div class="bar-track"><div class="bar-fill" style="width:30%;background:var(--grade-f)"></div></div>
+    <div class="gaps-row">
+      <span class="gap-tag pill-p0">P0: 1</span>
+      <span class="gap-tag pill-p1">P1: 2</span>
+      <span class="gap-tag pill-p2">P2: 2</span>
+    </div>
+  </div>
+
+  <div class="dim-row">
+    <div class="dim-header">
+      <span class="dim-name">Observability</span>
+      <span class="dim-score mono">10/100</span>
+      <span class="dim-grade" style="color:var(--grade-f)">F</span>
+      <span class="dim-weight">5%</span>
+    </div>
+    <div class="bar-track"><div class="bar-fill" style="width:10%;background:var(--grade-f)"></div></div>
+    <div class="gaps-row">
+      <span class="gap-tag pill-p1">P1: 1</span>
+      <span class="gap-tag pill-p2">P2: 2</span>
+      <span class="gap-tag pill-p3">P3: 1</span>
+    </div>
+  </div>
+
+  <div class="dim-row">
+    <div class="dim-header">
+      <span class="dim-name">Dependency Health</span>
+      <span class="dim-score mono">55/100</span>
+      <span class="dim-grade" style="color:var(--grade-f)">F</span>
+      <span class="dim-weight">5%</span>
+    </div>
+    <div class="bar-track"><div class="bar-fill" style="width:55%;background:var(--grade-f)"></div></div>
+    <div class="gaps-row">
+      <span class="gap-tag pill-p1">P1: 2</span>
+      <span class="gap-tag pill-p2">P2: 2</span>
+      <span class="gap-tag pill-p3">P3: 1</span>
+    </div>
+  </div>
+
+  <div class="dim-row">
+    <div class="dim-header">
+      <span class="dim-name">AI Governance</span>
+      <span class="dim-score mono">60/100</span>
+      <span class="dim-grade" style="color:var(--grade-d)">D</span>
+      <span class="dim-weight">5%</span>
+    </div>
+    <div class="bar-track"><div class="bar-fill" style="width:60%;background:var(--grade-d)"></div></div>
+    <div class="gaps-row">
+      <span class="gap-tag pill-p1">P1: 1</span>
+      <span class="gap-tag pill-p3">P3: 1</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- Sparkline history (single run — all bars identical) -->
+<div class="section">
+  <h2>Score History</h2>
+  <div class="chart-section">
+    <h3>All Dimensions — Run History (1 run)</h3>
+    <div class="sparkline-row">
+      <span class="sparkline-label mono">Documentation</span>
+      <svg class="sparkline-svg" viewBox="0 0 300 24">
+        <rect x="0" y="6" width="120" height="12" rx="3" fill="var(--grade-d)" opacity="0.7"/>
+        <text x="126" y="17" font-size="10" fill="var(--muted)" font-family="monospace">40</text>
+      </svg>
+    </div>
+    <div class="sparkline-row">
+      <span class="sparkline-label mono">Test Quality</span>
+      <svg class="sparkline-svg" viewBox="0 0 300 24">
+        <rect x="0" y="6" width="135" height="12" rx="3" fill="var(--grade-d)" opacity="0.7"/>
+        <text x="141" y="17" font-size="10" fill="var(--muted)" font-family="monospace">45</text>
+      </svg>
+    </div>
+    <div class="sparkline-row">
+      <span class="sparkline-label mono">Code Quality Infrastructure</span>
+      <svg class="sparkline-svg" viewBox="0 0 300 24">
+        <rect x="0" y="6" width="30" height="12" rx="3" fill="var(--grade-f)" opacity="0.7"/>
+        <text x="36" y="17" font-size="10" fill="var(--muted)" font-family="monospace">10</text>
+      </svg>
+    </div>
+    <div class="sparkline-row">
+      <span class="sparkline-label mono">Architecture</span>
+      <svg class="sparkline-svg" viewBox="0 0 300 24">
+        <rect x="0" y="6" width="165" height="12" rx="3" fill="var(--grade-f)" opacity="0.7"/>
+        <text x="171" y="17" font-size="10" fill="var(--muted)" font-family="monospace">55</text>
+      </svg>
+    </div>
+    <div class="sparkline-row">
+      <span class="sparkline-label mono">CI/CD &amp; Delivery</span>
+      <svg class="sparkline-svg" viewBox="0 0 300 24">
+        <rect x="0" y="6" width="30" height="12" rx="3" fill="var(--grade-f)" opacity="0.7"/>
+        <text x="36" y="17" font-size="10" fill="var(--muted)" font-family="monospace">10</text>
+      </svg>
+    </div>
+    <div class="sparkline-row">
+      <span class="sparkline-label mono">Security Baseline</span>
+      <svg class="sparkline-svg" viewBox="0 0 300 24">
+        <rect x="0" y="6" width="90" height="12" rx="3" fill="var(--grade-f)" opacity="0.7"/>
+        <text x="96" y="17" font-size="10" fill="var(--muted)" font-family="monospace">30</text>
+      </svg>
+    </div>
+    <div class="sparkline-row">
+      <span class="sparkline-label mono">Observability</span>
+      <svg class="sparkline-svg" viewBox="0 0 300 24">
+        <rect x="0" y="6" width="30" height="12" rx="3" fill="var(--grade-f)" opacity="0.7"/>
+        <text x="36" y="17" font-size="10" fill="var(--muted)" font-family="monospace">10</text>
+      </svg>
+    </div>
+    <div class="sparkline-row">
+      <span class="sparkline-label mono">Dependency Health</span>
+      <svg class="sparkline-svg" viewBox="0 0 300 24">
+        <rect x="0" y="6" width="165" height="12" rx="3" fill="var(--grade-f)" opacity="0.7"/>
+        <text x="171" y="17" font-size="10" fill="var(--muted)" font-family="monospace">55</text>
+      </svg>
+    </div>
+    <div class="sparkline-row">
+      <span class="sparkline-label mono">AI Governance</span>
+      <svg class="sparkline-svg" viewBox="0 0 300 24">
+        <rect x="0" y="6" width="180" height="12" rx="3" fill="var(--grade-d)" opacity="0.7"/>
+        <text x="186" y="17" font-size="10" fill="var(--muted)" font-family="monospace">60</text>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- Run History -->
+<div class="section">
+  <h2>Run History</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Overall</th>
+          <th>Grade</th>
+          <th>P0</th>
+          <th>P1</th>
+          <th>Change</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>2026-06-11</td>
+          <td>35</td>
+          <td style="color:var(--grade-f)">F</td>
+          <td style="color:var(--red)">4</td>
+          <td style="color:var(--orange)">18</td>
+          <td style="color:var(--muted)">— (baseline)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Report Links -->
+<div class="section">
+  <h2>Per-Dimension Reports</h2>
+  <div class="links">
+    <div class="link-item"><a href="reports/assessment/2026-06-11T16-25-00Z/00-overview.md">00-overview.md</a><span class="link-meta">Overall summary and top priorities</span></div>
+    <div class="link-item"><a href="reports/assessment/2026-06-11T16-25-00Z/01-documentation.md">01-documentation.md</a><span class="link-meta">Documentation — 40/100 (D)</span></div>
+    <div class="link-item"><a href="reports/assessment/2026-06-11T16-25-00Z/02-test-quality.md">02-test-quality.md</a><span class="link-meta">Test Quality — 45/100 (D)</span></div>
+    <div class="link-item"><a href="reports/assessment/2026-06-11T16-25-00Z/03-code-quality-infra.md">03-code-quality-infra.md</a><span class="link-meta">Code Quality Infrastructure — 10/100 (F)</span></div>
+    <div class="link-item"><a href="reports/assessment/2026-06-11T16-25-00Z/04-architecture.md">04-architecture.md</a><span class="link-meta">Architecture — 55/100 (F)</span></div>
+    <div class="link-item"><a href="reports/assessment/2026-06-11T16-25-00Z/05-ci-cd-conventions.md">05-ci-cd-conventions.md</a><span class="link-meta">CI/CD &amp; Delivery Conventions — 10/100 (F)</span></div>
+    <div class="link-item"><a href="reports/assessment/2026-06-11T16-25-00Z/06-security.md">06-security.md</a><span class="link-meta">Security Baseline — 30/100 (F)</span></div>
+    <div class="link-item"><a href="reports/assessment/2026-06-11T16-25-00Z/07-observability.md">07-observability.md</a><span class="link-meta">Observability — 10/100 (F)</span></div>
+    <div class="link-item"><a href="reports/assessment/2026-06-11T16-25-00Z/08-dependency-health.md">08-dependency-health.md</a><span class="link-meta">Dependency Health — 55/100 (F)</span></div>
+    <div class="link-item"><a href="reports/assessment/2026-06-11T16-25-00Z/09-ai-governance.md">09-ai-governance.md</a><span class="link-meta">AI Governance — 60/100 (D)</span></div>
+  </div>
+</div>
+
+<footer>Generated by Sensible Harness <code>assess-repo</code> on <code>2026-06-11T16:25:00Z</code></footer>
+
+</body>
+</html>

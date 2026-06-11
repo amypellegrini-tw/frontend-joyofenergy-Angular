@@ -1,0 +1,20 @@
+[
+  {
+    "timestamp": "2026-06-11T16:25:00Z",
+    "repository": "frontend-joyofenergy-Angular",
+    "overall": { "score": 35, "grade": "F" },
+    "dimensions": {
+      "documentation":      { "score": 40, "grade": "D", "p0_gaps": 0, "p1_gaps": 4 },
+      "test_quality":       { "score": 45, "grade": "D", "p0_gaps": 1, "p1_gaps": 2 },
+      "code_quality_infra": { "score": 10, "grade": "F", "p0_gaps": 1, "p1_gaps": 2 },
+      "architecture":       { "score": 55, "grade": "F", "p0_gaps": 0, "p1_gaps": 2 },
+      "ci_cd_conventions":  { "score": 10, "grade": "F", "p0_gaps": 1, "p1_gaps": 2 },
+      "security":           { "score": 30, "grade": "F", "p0_gaps": 1, "p1_gaps": 2 },
+      "observability":      { "score": 10, "grade": "F", "p0_gaps": 0, "p1_gaps": 1 },
+      "dependency_health":  { "score": 55, "grade": "F", "p0_gaps": 0, "p1_gaps": 2 },
+      "ai_governance":      { "score": 60, "grade": "D", "p0_gaps": 0, "p1_gaps": 1 }
+    },
+    "total_gaps": { "p0": 4, "p1": 18, "p2": 9, "p3": 4 },
+    "reports_dir": ".sensible-harness/reports/assessment/2026-06-11T16-25-00Z/"
+  }
+]
