@@ -1,0 +1,33 @@
+{
+  "platforms": [
+    "claude-code"
+  ],
+  "skills": [
+    "commit",
+    "assess-test-pyramid",
+    "assess-ci",
+    "assess-pre-commit",
+    "qa-assessment",
+    "tdd",
+    "open-pr",
+    "address-pr-comments",
+    "check-ci",
+    "pickup-issue",
+    "commit-and-push",
+    "close-issue",
+    "business-analyst",
+    "dev",
+    "qa-test",
+    "qa",
+    "onboard-dev",
+    "onboard-qa",
+    "onboard-ba",
+    "assess-repo"
+  ],
+  "agents": [
+    "dev",
+    "qa"
+  ],
+  "issueTracker": "jira",
+  "jiraBoardUrl": "https://thoughtworks.atlassian.net/jira/software/c/projects/GV/boards/16685"
+}
